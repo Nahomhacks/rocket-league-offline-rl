@@ -1,0 +1,7 @@
+.venv/
+.tmp/
+runs/
+__pycache__/
+*.py[cod]
+.obsidian/workspace*.json
+

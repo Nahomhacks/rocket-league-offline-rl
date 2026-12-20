@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gameplay Replay · Soccar Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/replay.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-content">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">↗</span> SOCCAR LAB</div>
+      <a href="/">← Training dashboard</a>
+    </div>
+  </header>
+  <main class="shell replay-page">
+    <section class="panel" aria-labelledby="gameplay-title">
+      <div class="section-header">
+        <div><p class="label accent">ROCKETSIM · 1V1 SOCCAR</p>
+          <h1 id="gameplay-title">Watch the bot play</h1>
+          <p class="muted" id="replay-description">Top-down replays from the trained checkpoint.</p>
+        </div>
+        <span class="badge neutral" id="replay-state" role="status">Loading replay</span>
+      </div>
+      <p class="notice" id="replay-error" hidden></p>
+      <div class="replay-toolbar">
+        <label for="clip">Episode <select id="clip"></select></label>
+        <span id="episode-meta"></span>
+      </div>
+      <div class="replay-score">
+        <div class="team-blue"><span id="blue-label">BLUE</span><strong id="blue-score">0</strong></div>
+        <div class="clock" id="game-clock">0.0s</div>
+        <div class="team-orange"><strong id="orange-score">0</strong><span id="orange-label">ORANGE</span></div>
+      </div>
+      <div class="replay-pitches" id="replay-pitches">
+        <section class="paired-pitch" id="before-panel" hidden aria-label="Before training">
+          <p class="label" id="before-title">BEFORE</p>
+          <canvas id="pitch-before" width="1120" height="620" role="img" aria-label="Replay from the checkpoint before this run"></canvas>
+          <p class="muted" id="before-status"></p>
+        </section>
+        <section class="paired-pitch" aria-label="Final checkpoint">
+          <p class="label" id="after-title" hidden>FINAL</p>
+          <canvas id="pitch" width="1120" height="620" role="img"
+                  aria-label="Top-down replay of the two cars and ball on the Soccar field"></canvas>
+          <p class="muted" id="after-status" hidden></p>
+        </section>
+      </div>
+      <div class="transport">
+        <button type="button" id="play" disabled>Play</button>
+        <input type="range" min="0" max="1" value="0" step="any" id="seek" aria-label="Replay position" disabled>
+        <output id="play-time">0.0s / 0.0s</output>
+        <label for="speed">Speed <select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+      </div>
+      <div class="split-metrics replay-metrics">
+        <div><span>Learner touches</span><strong id="replay-touches">—</strong></div>
+        <div><span>Learner boost</span><strong id="replay-boost">—</strong></div>
+        <div><span>Episode result</span><strong id="replay-result">—</strong></div>
+      </div>
+      <p class="footnote">The outline marks your trained bot. Clips stop at the first goal or the episode limit.</p>
+      <section id="paired-evidence" hidden aria-labelledby="paired-heading">
+        <h2 id="paired-heading">Matched evaluation</h2>
+        <p class="muted" id="paired-description"></p>
+        <div class="table-wrap">
+          <table><thead><tr><th>Start</th><th>Contact episodes</th><th>Elevated contact</th><th>Wall contact</th><th>Goals with contact</th><th>Conceded</th></tr></thead>
+            <tbody id="paired-results"></tbody></table>
+        </div>
+        <p class="footnote">Values show before → final. Elevated and wall contact are simulator proxies measured on the decision that recorded a touch. These tests compare the whole training run, including the extra steps.</p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

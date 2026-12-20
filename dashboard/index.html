@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soccar Training Monitor</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-content">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">↗</span> SOCCAR LAB</div>
+      <nav aria-label="Dashboard"><a href="#training">Training</a><a href="#evaluation">Evaluation</a><a href="#rank">Rank plan</a><a id="gameplay-nav" href="/gameplay" hidden>Watch gameplay</a></nav>
+      <span class="connection" id="connection">Connecting…</span>
+    </div>
+  </header>
+  <main class="shell">
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section id="training" class="hero panel" aria-labelledby="title">
+      <div class="hero-top">
+        <div><p class="label accent">REINFORCEMENT LEARNING / 1V1 SOCCAR</p>
+          <h1 id="title">20 million steps</h1>
+          <p class="muted">RLGym · RocketSim · PPO on RTX 4080</p></div>
+        <div><span class="badge" id="stage">Connecting</span><p class="run-id" id="run-id"></p></div>
+      </div>
+      <div class="bar-heading"><strong id="percent">—</strong><span id="step-label">Waiting for trainer data</span></div>
+      <progress id="training-bar" max="100" value="0" aria-label="Training progress"></progress>
+      <div class="stats">
+        <div><span class="label">FINISH ESTIMATE</span><strong id="eta">—</strong><small id="finish">Based on recent speed</small></div>
+        <div><span class="label">THROUGHPUT</span><strong id="rate">—</strong><small>learner decisions / second</small></div>
+        <div><span class="label">ELAPSED</span><strong id="elapsed">—</strong><small id="workers">32 simulator workers</small></div>
+        <div><span class="label">LATEST SAVE</span><strong id="save-step">—</strong><small id="save-count">Waiting for the first checkpoint</small></div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <section class="panel" aria-labelledby="signal-heading">
+        <div class="section-header">
+          <div><p class="label accent">LEARNING SIGNALS</p><h2 id="signal-heading">Training outcomes</h2></div>
+          <label class="range">Window <select id="range"><option value="all">Full run</option><option value="recent">Last 5M</option></select></label>
+        </div>
+        <div class="legend"><span class="legend-win">Scored</span><span class="legend-loss">Conceded</span><span class="legend-timeout">Timed out</span></div>
+        <svg id="chart" viewBox="0 0 640 235" role="img" aria-label="Training episode outcomes over learner steps"></svg>
+        <p class="chart-caption" id="chart-detail">Waiting for completed training episodes.</p>
+        <div class="split-metrics">
+          <div><span>Touches / episode</span><strong id="touches">—</strong></div>
+          <div><span>Save proxies / episode</span><strong id="saves">—</strong></div>
+          <div><span>Mean shaped return</span><strong id="reward">—</strong></div>
+        </div>
+        <p class="footnote">Rolling results from recent training episodes. The held-out test appears below.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="checkpoints-heading">
+        <p class="label accent">RUN PLAN</p><h2 id="checkpoints-heading">Checkpoint timeline</h2>
+        <ol id="milestones" class="timeline"></ol>
+        <div class="gpu curriculum" id="curriculum" hidden>
+          <span class="label">TRAINING MIX</span>
+          <span id="mechanics"></span>
+          <span id="self-play"></span>
+          <span id="reward-shift"></span>
+        </div>
+        <div class="gpu"><span class="label">GPU SAMPLE</span><span id="gpu">Waiting for NVIDIA telemetry</span></div>
+      </section>
+    </div>
+
+    <section id="evaluation" class="panel" aria-labelledby="eval-heading">
+      <div class="section-header">
+        <div><p class="label accent">HELD-OUT SUITE</p><h2 id="eval-heading">Final checkpoint evaluation</h2></div>
+        <span class="badge" id="eval-status">Queued</span>
+      </div>
+      <p class="muted" id="eval-plan">After training, the final policy plays three scripted opponents and a frozen checkpoint near 10M. Each pairing tests kickoff, attack, and defense with 24 episodes split evenly across sides.</p>
+      <div class="bar-heading small"><strong id="groups">0 / 12 groups</strong><span id="eval-eta">Starts after the final save</span></div>
+      <progress id="eval-bar" max="12" value="0" aria-label="Evaluation groups completed"></progress>
+      <div id="evidence" class="evidence" hidden>
+        <strong id="evidence-outcome"></strong>
+        <p id="evidence-touches"></p>
+        <p id="evidence-defense"></p>
+      </div>
+      <div class="table-wrap" id="results-wrap" hidden>
+        <table><thead><tr><th>Opponent</th><th>Start</th><th>Scored</th><th>Conceded</th><th>Timeouts</th><th>Saves / threats</th></tr></thead>
+          <tbody id="results"></tbody></table>
+      </div>
+      <p id="report-links" hidden><span id="gameplay-report" hidden><a href="/gameplay">Watch gameplay</a> · </span><a href="/vault-log.md">Read the vault log</a><span class="separator"> · </span><a href="/report.json">Open evaluation JSON</a></p>
+    </section>
+
+    <section id="rank" class="panel" aria-labelledby="rank-heading">
+      <div class="section-header"><div><p class="label accent">OFFLINE TESTING</p><h2 id="rank-heading">Path to Platinum III and Diamond</h2></div>
+        <span class="badge neutral">Skill tier unmeasured</span></div>
+      <p class="muted">Steps tell you when a checkpoint is ready to test. Tier estimates come from full 1v1 games against opponents with known current strength.</p>
+      <div class="rank-grid">
+        <article><p class="label accent">01 / SIMULATOR</p><h3>Candidate screening</h3>
+          <p>Review goals, concessions, and timeouts across all starts. Compare against the earlier policy in the same arena.</p><strong id="candidate-time">After the 20M run</strong></article>
+        <article><p class="label gold">02 / PLATINUM III</p><h3>Offline full games</h3>
+          <p>Use an offline game adapter and Platinum III 1v1 opponents. Review goal differential, kickoffs, saves, and recoveries.</p><strong>20 games · 100 min of regulation</strong></article>
+        <article><p class="label blue">03 / DIAMOND I</p><h3>Repeat with stronger opposition</h3>
+          <p>Repeat against Diamond I opponents after competitive Platinum III results. Keep match scores and review representative replays.</p><strong>20 games · 100 min of regulation</strong></article>
+      </div>
+      <p class="footnote">Rank testing also needs adapter setup, opponent availability, stoppages, overtime, and replay review. <a href="https://rlbot.org/">RLBot offline framework</a></p>
+    </section>
+    <footer>LOCAL TRAINING MONITOR <span id="updated"></span></footer>
+  </main>
+</body>
+</html>
