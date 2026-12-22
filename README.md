@@ -6,7 +6,7 @@ RLGym v2 provides the per-arena API. The RLGym quick start's parallel learner be
 
 ## Install on Windows x64
 
-Use PowerShell, 64-bit Python 3.11, and an NVIDIA driver that supports CUDA 12.8. The PyTorch wheel ships the CUDA runtime. Allow several GB for installation and checkpoints. If the vault already contains the working `.venv`, jump to the CUDA check or smoke test.
+Use PowerShell, 64-bit Python 3.11, and an NVIDIA driver that supports CUDA 12.8. The PyTorch wheel ships the CUDA runtime. Allow several GB for installation and checkpoints. If this folder already contains a working `.venv`, jump to the CUDA check or smoke test.
 
 ```powershell
 git clone https://github.com/Nahomhacks/rocket-league-offline-rl.git
@@ -57,7 +57,7 @@ The final line starts the longer run. Use the printed run folder to evaluate or 
 
 ## Checkpoints, comparisons, and logging
 
-The setup verification already created a few short runs. Start your own run first and use its printed path when choosing a checkpoint for training.
+Start your own run first and use its printed path when choosing a checkpoint for training or evaluation.
 
 ```powershell
 $py = '.\.venv\Scripts\python.exe'
@@ -94,7 +94,7 @@ Goals and concessions are ±10. Individual touches receive a small bonus with a 
 
 Start with the scripted mixture. Once the agent reliably contacts the ball and scores, compare checkpoints on held-out kickoffs and defense. Introduce frozen opponents gradually and check whether the concession rate falls without sacrificing scoring. Revisit the start-state mix or weights one at a time if a pattern repeats. A lower concession rate against these scripts is evidence of progress in the simulator. A Platinum 3 to Diamond claim needs offline full matches against credible benchmarks for that skill level and review of the actual play. A smoke run proves the pipeline, not playing strength.
 
-Open [Rocket League RL.md](<Rocket League RL.md>) in Obsidian for the dashboard, field reference, and reusable run log.
+See [Rocket League RL.md](<Rocket League RL.md>) for the dashboard, field reference, and reusable run log.
 
 [RLGym quick start](https://rlgym.org/Getting%20Started/quickstart/) · [Gymnasium AsyncVectorEnv](https://gymnasium.farama.org/api/vector/async_vector_env/) · [SB3 PPO](https://stable-baselines3.readthedocs.io/en/master/modules/ppo.html) · [SB3 VecEnv contract](https://stable-baselines3.readthedocs.io/en/master/guide/vec_envs.html) · [PyTorch CUDA wheels](https://pytorch.org/get-started/previous-versions/) · [Rocket League Code of Conduct](https://www.rocketleague.com/code-of-conduct)
 

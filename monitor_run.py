@@ -143,7 +143,7 @@ def write_run_log(directory: Path, run: dict, report_path: Path, report: dict) -
         f'train_seed: {args["seed"]}', f'evaluation_seed: {SEED}', "---", "",
         f"# {title}", "",
         f'Training completed at {run["final_steps"]:,} decisions after '
-        f'{run["training_seconds"] / 60:.1f} minutes on the RTX 4080. '
+        f'{run["training_seconds"] / 60:.1f} minutes on {args["device"]}. '
         f'{completion}'
         f'[Run manifest]({relative}/run.json) · [Final checkpoint]({relative}/{run["checkpoint"]})',
         "", "## Held-out evaluation", "",
@@ -202,6 +202,7 @@ def write_run_log(directory: Path, run: dict, report_path: Path, report: dict) -
         "", "[[Rocket League RL]]", "",
     ])
     if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
         draft = path.with_suffix(".md.tmp")
         draft.write_text("\n".join(formatted), encoding="utf-8")
         draft.replace(path)
@@ -377,7 +378,7 @@ def main():
     args = parser.parse_args()
     directory = args.run.resolve(strict=True)
     if directory.parent != RUNS or not (directory / "run.json").is_file():
-        parser.error("Use an existing run directory under this vault's runs folder.")
+        parser.error("Use an existing run directory under this project's runs folder.")
     job = read_json(args.job.resolve(strict=True))
     # Match the launch record to this exact run. Never evaluate the newest folder by guesswork.
     with Path(job["stdout"]).open(encoding="utf-8", errors="replace") as log:

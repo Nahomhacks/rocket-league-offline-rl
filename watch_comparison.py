@@ -37,6 +37,7 @@ def write_comparison_note(directory, report):
         "", "Wall starts, self-play, reward changes, and additional training time belong to the same run. "
         "This comparison measures their combined outcome.", "",
     ])
+    note.parent.mkdir(parents=True, exist_ok=True)
     draft = note.with_suffix(".md.tmp")
     draft.write_text("\n".join(lines), encoding="utf-8")
     draft.replace(note)

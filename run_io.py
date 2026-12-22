@@ -59,7 +59,7 @@ def load_contract(checkpoint: str | Path, schema: str, action_repeat: int | None
     # Accept a run folder, its atomic pointer, or one of its numbered checkpoints.
     path = Path(checkpoint).resolve(strict=True)
     if not path.is_relative_to(RUNS.resolve()):
-        raise ValueError("Checkpoints must be under this vault's runs/ directory.")
+        raise ValueError("Checkpoints must be under this project's runs/ directory.")
     if path.is_dir():
         path = path / "latest.json"
     if path.name == "latest.json":
@@ -69,7 +69,7 @@ def load_contract(checkpoint: str | Path, schema: str, action_repeat: int | None
         path = path.with_name(name)
     path = path.resolve(strict=True)
     if not path.is_relative_to(RUNS.resolve()) or not path.is_file() or path.suffix != ".zip":
-        raise ValueError("Expected a numbered SB3 ZIP from this vault.")
+        raise ValueError("Expected a numbered SB3 ZIP from this project.")
     manifest = json.loads((path.parent / "run.json").read_text(encoding="utf-8"))
     if manifest.get("policy_schema") != schema:
         raise ValueError(f"Incompatible observation or action schema: {path}")
